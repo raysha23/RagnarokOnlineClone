@@ -28,7 +28,7 @@ namespace RagnarokOnlineClone
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        private async void Home_Load(object sender, EventArgs e)
+        private async void Home_Load(object? sender, EventArgs e)
         {
             await InitializeWebViewAsync();
         }
@@ -78,7 +78,7 @@ namespace RagnarokOnlineClone
 
         // JS → C#
         private async void WebMessageReceived(
-        object sender,
+        object? sender,
         CoreWebView2WebMessageReceivedEventArgs e)
         {
             try
@@ -89,7 +89,7 @@ namespace RagnarokOnlineClone
                 if (!root.TryGetProperty("type", out JsonElement typeElement))
                     return;
 
-                string type = typeElement.GetString();
+                string? type = typeElement.GetString();
 
                 switch (type)
                 {
